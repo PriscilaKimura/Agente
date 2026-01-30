@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente de Diagnóstico - Erros em Integrações SAP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Assistente de Diagnóstico SAP</h1>
+            <p class="subtitle">Diagnóstico de Erros em Integrações via Service Layer</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="erro-input">Cole o erro ou log de integração (resposta HTTP, log da aplicação ou erro do Service Layer):</label>
+                <textarea 
+                    id="erro-input" 
+                    placeholder="Exemplo: HTTP 400 - Material 12345 does not exist in plant 1000&#10;ou&#10;HTTP 401 - Unauthorized&#10;ou&#10;HTTP 500 - Internal Server Error during order integration&#10;ou&#10;Pricing condition not found"
+                    rows="8"
+                ></textarea>
+                <button id="btn-analisar" onclick="analisarErro()">
+                    <span class="btn-text">Analisar Erro</span>
+                    <span class="btn-loader" style="display: none;">⏳ Analisando...</span>
+                </button>
+            </div>
+
+            <div id="resultado" class="resultado-section" style="display: none;">
+                <h2>📋 Análise do Erro</h2>
+                
+                <div class="resultado-item">
+                    <h3>📍 Camada Provável do Erro</h3>
+                    <p id="camada" class="camada-erro"></p>
+                </div>
+
+                <div class="resultado-item">
+                    <h3>🎯 Tipo do Erro</h3>
+                    <p id="tipo-erro" class="tipo-erro"></p>
+                </div>
+
+                <div class="resultado-item">
+                    <h3>💡 Explicação</h3>
+                    <p id="explicacao"></p>
+                </div>
+
+                <div class="resultado-item">
+                    <h3>🔍 Possíveis Causas</h3>
+                    <ul id="causas"></ul>
+                </div>
+
+                <div class="resultado-item">
+                    <h3>✅ Próximos Passos</h3>
+                    <ul id="passos"></ul>
+                </div>
+
+                <button class="btn-nova-analise" onclick="novaAnalise()">Nova Análise</button>
+            </div>
+
+            <div id="erro-mensagem" class="erro-mensagem" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>Desenvolvido para desafio interno de inovação</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
